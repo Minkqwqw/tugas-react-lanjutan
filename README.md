@@ -2,6 +2,9 @@
 
 Repositori ini merupakan monorepo untuk tugas **Pekan 1** (React Flowbite + Laravel dengan Database yang sudah ada).
 
+## Preview Tampilan
+![Preview Tampilan](./img/pertemuan-1.png)
+
 ## Struktur Direktori
 - `backend/` : Berisi source code backend menggunakan **Laravel 11**.
 - `frontend/` : Berisi source code frontend menggunakan **React.js + Vite** dan **Tailwind CSS + Flowbite**.
