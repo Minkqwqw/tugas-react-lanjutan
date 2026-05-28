@@ -6,8 +6,8 @@ import Register from './pages/Register';
 import Genres from './pages/Genres';
 import Authors from './pages/Authors';
 import AdminBooks from './pages/admin/Books';
-import { Button, Navbar, Dropdown, Avatar } from 'flowbite-react';
-import { useEffect } from 'react';
+import { Button, Dropdown, Avatar } from 'flowbite-react';
+import { useEffect, useState } from 'react';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -19,117 +19,106 @@ function ScrollToTop() {
 
 function ProtectedRoute({ children, adminOnly = false }) {
   const { user, loading, isAdmin } = useAuth();
-
-  if (loading) return <div className="flex justify-center items-center h-screen"><div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-primary-500"></div></div>;
+  if (loading) return <div className="flex justify-center py-20">Loading...</div>;
   if (!user) return <Navigate to="/login" />;
   if (adminOnly && !isAdmin) return <Navigate to="/" />;
-
   return children;
 }
 
 function App() {
   const { user, logout, isAdmin, loading } = useAuth();
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
 
-  if (loading) return <div className="flex justify-center items-center h-screen bg-gray-50"><div className="animate-pulse text-primary-500 font-bold text-xl">Loading BookStore...</div></div>;
+  if (loading) return <div className="flex justify-center items-center h-screen font-bold text-[#007979]">Initializing...</div>;
 
   return (
     <BrowserRouter>
       <ScrollToTop />
-      <div className="min-h-screen flex flex-col">
-        <Navbar fluid className="bg-white/90 backdrop-blur-sm sticky top-0 z-50 border-b border-gray-100 px-4 py-3">
-          <Navbar.Brand as={Link} to="/" className="flex items-center gap-2">
-            <div className="bg-primary-500 p-1.5 rounded-lg shadow-inner">
-              <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
-            </div>
-            <span className="self-center whitespace-nowrap text-2xl font-black tracking-tighter text-primary-500">BOOK<span className="text-primary-400">STORE</span></span>
-          </Navbar.Brand>
-          
-          <div className="flex md:order-2 gap-3">
-            {user ? (
-              <Dropdown
-                arrowIcon={false}
-                inline
-                label={
-                  <Avatar alt="User settings" img={`https://ui-avatars.com/api/?name=${user.name}&background=007979&color=fff`} rounded className="ring-2 ring-primary-100" />
-                }
-              >
-                <Dropdown.Header>
-                  <span className="block text-sm font-bold text-gray-900">{user.name}</span>
-                  <span className="block truncate text-xs text-gray-500">{user.email}</span>
-                </Dropdown.Header>
-                {isAdmin && (
-                  <>
-                    <Dropdown.Header className="bg-gray-50/50 py-1"><span className="text-[10px] font-bold text-primary-500 uppercase tracking-widest">Admin Control</span></Dropdown.Header>
-                    <Dropdown.Item as={Link} to="/admin/books">Manage Inventory</Dropdown.Item>
-                    <Dropdown.Item as={Link} to="/admin/genres">Manage Genres</Dropdown.Item>
-                    <Dropdown.Item as={Link} to="/admin/authors">Manage Authors</Dropdown.Item>
-                    <Dropdown.Divider />
-                  </>
-                )}
-                <Dropdown.Item onClick={logout} className="text-red-600 font-medium">Sign out</Dropdown.Item>
-              </Dropdown>
-            ) : (
-              <div className="flex items-center gap-2">
-                <Link to="/login" className="text-sm font-semibold text-gray-600 hover:text-primary-500 transition-colors hidden sm:block">Login</Link>
-                <Link to="/register" className="btn-primary py-1.5 px-5 text-sm rounded-full">Sign Up</Link>
+      <div className="min-h-screen bg-gray-50 flex flex-col">
+        {/* Stable Custom Navbar */}
+        <nav className="bg-white border-b border-gray-100 sticky top-0 z-50 shadow-sm">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="flex justify-between h-16">
+              <div className="flex items-center">
+                <Link to="/" className="text-2xl font-black text-[#007979] tracking-tighter mr-8">BOOKSTORE</Link>
+                
+                {/* Desktop Menu with requested gap-10 */}
+                <div className="hidden md:flex items-center gap-10">
+                  <Link to="/" className="text-gray-600 hover:text-[#007979] font-medium transition-colors">Home</Link>
+                  {isAdmin && (
+                    <>
+                      <Link to="/admin/books" className="text-gray-600 hover:text-[#007979] font-medium transition-colors">Inventory</Link>
+                      <Link to="/admin/genres" className="text-gray-600 hover:text-[#007979] font-medium transition-colors">Genres</Link>
+                      <Link to="/admin/authors" className="text-gray-600 hover:text-[#007979] font-medium transition-colors">Authors</Link>
+                    </>
+                  )}
+                </div>
               </div>
-            )}
-            <Navbar.Toggle />
-          </div>
-          
-          <Navbar.Collapse className="[&>ul]:md:gap-10 [&>ul]:gap-2">
-            <Navbar.Link as={Link} to="/" className="text-base font-medium transition-all hover:text-primary-500">Home</Navbar.Link>
-            <Navbar.Link href="#" className="text-base font-medium transition-all hover:text-primary-500">Categories</Navbar.Link>
-            <Navbar.Link href="#" className="text-base font-medium transition-all hover:text-primary-500">New Arrivals</Navbar.Link>
-            {isAdmin && (
-              <Navbar.Link as={Link} to="/admin/books" className="text-primary-500 font-extrabold border-b-2 border-primary-500 md:border-none hover:bg-primary-50 md:hover:bg-transparent">Dashboard</Navbar.Link>
-            )}
-          </Navbar.Collapse>
-        </Navbar>
 
-        <main className="flex-grow w-full py-8">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <Routes>
-              <Route path="/" element={<Home />} />
-              <Route path="/login" element={<Login />} />
-              <Route path="/register" element={<Register />} />
-              
-              {/* Admin Routes */}
-              <Route path="/admin/books" element={<ProtectedRoute adminOnly><AdminBooks /></ProtectedRoute>} />
-              <Route path="/admin/genres" element={<ProtectedRoute adminOnly><Genres /></ProtectedRoute>} />
-              <Route path="/admin/authors" element={<ProtectedRoute adminOnly><Authors /></ProtectedRoute>} />
-            </Routes>
+              <div className="flex items-center gap-4">
+                {user ? (
+                  <Dropdown
+                    arrowIcon={false}
+                    inline
+                    label={
+                      <Avatar alt="User settings" img={`https://ui-avatars.com/api/?name=${user.name}&background=007979&color=fff`} rounded />
+                    }
+                  >
+                    <Dropdown.Header>
+                      <span className="block text-sm font-bold">{user.name}</span>
+                      <span className="block truncate text-xs text-gray-500">{user.email}</span>
+                    </Dropdown.Header>
+                    {isAdmin && (
+                      <Dropdown.Item as={Link} to="/admin/books" className="font-bold text-[#007979]">Dashboard</Dropdown.Item>
+                    )}
+                    <Dropdown.Item onClick={logout} className="text-red-600">Sign out</Dropdown.Item>
+                  </Dropdown>
+                ) : (
+                  <div className="flex items-center gap-3">
+                    <Link to="/login" className="text-sm font-semibold text-gray-600 hover:text-[#007979]">Login</Link>
+                    <Link to="/register" className="bg-[#007979] hover:bg-[#006060] text-white px-5 py-2 rounded-full text-sm font-bold transition-all">Sign Up</Link>
+                  </div>
+                )}
+                
+                {/* Mobile Toggle */}
+                <button 
+                  onClick={() => setIsMenuOpen(!isMenuOpen)}
+                  className="md:hidden p-2 text-gray-600 hover:bg-gray-100 rounded-lg"
+                >
+                  <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d={isMenuOpen ? "M6 18L18 6M6 6l12 12" : "M4 6h16M4 12h16M4 18h16"} /></svg>
+                </button>
+              </div>
+            </div>
           </div>
+
+          {/* Mobile Menu */}
+          {isMenuOpen && (
+            <div className="md:hidden bg-white border-b border-gray-100 py-4 px-4 space-y-3">
+              <Link to="/" onClick={() => setIsMenuOpen(false)} className="block text-gray-600 font-medium">Home</Link>
+              {isAdmin && (
+                <>
+                  <Link to="/admin/books" onClick={() => setIsMenuOpen(false)} className="block text-gray-600 font-medium">Inventory</Link>
+                  <Link to="/admin/genres" onClick={() => setIsMenuOpen(false)} className="block text-gray-600 font-medium">Genres</Link>
+                  <Link to="/admin/authors" onClick={() => setIsMenuOpen(false)} className="block text-gray-600 font-medium">Authors</Link>
+                </>
+              )}
+            </div>
+          )}
+        </nav>
+
+        <main className="flex-grow max-w-7xl mx-auto w-full p-4 sm:p-6 lg:p-8">
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/login" element={<Login />} />
+            <Route path="/register" element={<Register />} />
+            <Route path="/admin/books" element={<ProtectedRoute adminOnly><AdminBooks /></ProtectedRoute>} />
+            <Route path="/admin/genres" element={<ProtectedRoute adminOnly><Genres /></ProtectedRoute>} />
+            <Route path="/admin/authors" element={<ProtectedRoute adminOnly><Authors /></ProtectedRoute>} />
+          </Routes>
         </main>
-        
-        <footer className="bg-white border-t border-gray-100 py-12 mt-20">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-              <div className="col-span-2">
-                <span className="text-2xl font-black tracking-tighter text-primary-500 mb-4 block">BOOK<span className="text-primary-400">STORE</span></span>
-                <p className="text-gray-500 max-w-sm">The world's largest collection of literature, now available at your fingertips. Discover, read, and grow with us.</p>
-              </div>
-              <div>
-                <h4 className="font-bold mb-4 text-gray-900">Explore</h4>
-                <ul className="space-y-2 text-gray-500">
-                  <li><a href="#" className="hover:text-primary-500 transition-colors">All Books</a></li>
-                  <li><a href="#" className="hover:text-primary-500 transition-colors">Categories</a></li>
-                  <li><a href="#" className="hover:text-primary-500 transition-colors">Special Offers</a></li>
-                </ul>
-              </div>
-              <div>
-                <h4 className="font-bold mb-4 text-gray-900">Account</h4>
-                <ul className="space-y-2 text-gray-500">
-                  <li><Link to="/login" className="hover:text-primary-500 transition-colors">Login</Link></li>
-                  <li><Link to="/register" className="hover:text-primary-500 transition-colors">Create Account</Link></li>
-                  <li><a href="#" className="hover:text-primary-500 transition-colors">Settings</a></li>
-                </ul>
-              </div>
-            </div>
-            <div className="border-t border-gray-100 mt-12 pt-8 text-center text-gray-400 text-sm">
-              &copy; {new Date().getFullYear()} BookStore. All rights reserved.
-            </div>
-          </div>
+
+        <footer className="bg-white border-t border-gray-100 py-8 text-center text-gray-400 text-sm">
+          &copy; {new Date().getFullYear()} BookStore. All rights reserved.
         </footer>
       </div>
     </BrowserRouter>

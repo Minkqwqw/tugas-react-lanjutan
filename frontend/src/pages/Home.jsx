@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import axios from 'axios';
+import api from '../utils/api';
 import { Card, Button, Badge } from 'flowbite-react';
 
 export default function Home() {
@@ -9,7 +9,7 @@ export default function Home() {
   useEffect(() => {
     const fetchBooks = async () => {
       try {
-        const response = await axios.get('/books');
+        const response = await api.get('/books');
         setBooks(response.data);
       } catch (error) {
         console.error('Error fetching books:', error);
@@ -55,14 +55,6 @@ export default function Home() {
             <h2 className="text-3xl font-black text-gray-900 tracking-tight">Discover Books</h2>
             <p className="text-gray-500 mt-1">Handpicked books for your curious mind.</p>
           </div>
-          <div className="hidden sm:flex gap-2">
-            <button className="p-2 rounded-lg bg-gray-100 hover:bg-gray-200 transition-colors">
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16m-7 6h7" /></svg>
-            </button>
-            <button className="p-2 rounded-lg bg-primary-500 text-white shadow-md">
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16M4 18h16" /></svg>
-            </button>
-          </div>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
@@ -103,18 +95,6 @@ export default function Home() {
             <p className="text-xl font-medium text-gray-500">No books found in our library yet.</p>
           </div>
         )}
-      </div>
-
-      {/* Newsletter */}
-      <div className="bg-primary-50 rounded-3xl p-8 md:p-12 flex flex-col md:flex-row items-center justify-between gap-8 border border-primary-100">
-        <div className="text-center md:text-left">
-          <h3 className="text-2xl font-black text-primary-900 mb-2">Join our book club</h3>
-          <p className="text-primary-700">Stay updated with newest arrivals and exclusive member discounts.</p>
-        </div>
-        <div className="flex w-full md:w-auto gap-2">
-          <input type="email" placeholder="Your email address" className="flex-grow md:w-64 rounded-xl border-gray-200 focus:ring-primary-500 focus:border-primary-500" />
-          <button className="btn-primary rounded-xl whitespace-nowrap">Subscribe</button>
-        </div>
       </div>
     </div>
   );

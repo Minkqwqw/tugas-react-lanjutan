@@ -1,100 +1,75 @@
 import { useState, useEffect } from 'react';
-import axios from 'axios';
-import { Table, Button, Modal, Label, TextInput } from 'flowbite-react';
+import api from '../utils/api';
+import { Button, Modal, Label, TextInput } from 'flowbite-react';
 
 export default function Authors() {
   const [authors, setAuthors] = useState([]);
   const [openModal, setOpenModal] = useState(false);
   const [name, setName] = useState('');
   const [loading, setLoading] = useState(false);
+  const [isFetching, setIsFetching] = useState(true);
 
   const fetchAuthors = async () => {
+    setIsFetching(true);
     try {
-      const response = await axios.get('/authors');
-      setAuthors(response.data);
-    } catch (error) {
-      console.error('Error fetching authors:', error);
-    }
+      const response = await api.get('/authors');
+      setAuthors(Array.isArray(response.data) ? response.data : []);
+    } catch (e) { console.error(e); } 
+    finally { setIsFetching(false); }
   };
 
-  useEffect(() => {
-    fetchAuthors();
-  }, []);
+  useEffect(() => { fetchAuthors(); }, []);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
     try {
-      await axios.post('/authors', { name });
+      await api.post('/authors', { name });
       setOpenModal(false);
       setName('');
       fetchAuthors();
-    } catch (error) {
-      console.error('Error creating author:', error);
-    } finally {
-      setLoading(false);
-    }
+    } catch (e) { alert('Error saving author'); } 
+    finally { setLoading(false); }
   };
 
+  if (isFetching) return <div className="p-10 text-center text-[#007979] font-bold">Loading...</div>;
+
   return (
-    <div className="space-y-6">
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
-        <div>
-          <h2 className="text-3xl font-black text-gray-900 tracking-tight">Authors</h2>
-          <p className="text-gray-500">Manage the list of writers and creators.</p>
-        </div>
-        <Button onClick={() => setOpenModal(true)} className="bg-primary-500 hover:bg-primary-600 enabled:hover:bg-primary-600 rounded-xl shadow-lg">
-           <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 4v16m8-8H4" /></svg>
-           Register Author
-        </Button>
+    <div className="space-y-8">
+      <div className="flex justify-between items-center">
+        <h1 className="text-3xl font-black text-gray-900">Authors</h1>
+        <button onClick={() => setOpenModal(true)} className="bg-[#007979] text-white px-6 py-2.5 rounded-xl font-bold">Add Author</button>
       </div>
 
-      <div className="admin-table-container">
-        <Table hoverable>
-          <Table.Head className="bg-gray-50">
-            <Table.HeadCell>ID</Table.HeadCell>
-            <Table.HeadCell>Author Name</Table.HeadCell>
-            <Table.HeadCell>Date Added</Table.HeadCell>
-          </Table.Head>
-          <Table.Body className="divide-y">
+      <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+        <table className="w-full text-left border-collapse">
+          <thead className="bg-gray-50 text-gray-400 text-[11px] uppercase tracking-widest font-bold">
+            <tr>
+              <th className="px-6 py-4">ID</th>
+              <th className="px-6 py-4">Name</th>
+              <th className="px-6 py-4 text-right">Added On</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-gray-50">
             {authors.map((author) => (
-              <Table.Row key={author.id} className="bg-white hover:bg-primary-50/20">
-                <Table.Cell className="text-gray-400 font-medium">#{author.id}</Table.Cell>
-                <Table.Cell className="whitespace-nowrap font-black text-gray-900">
-                  {author.name}
-                </Table.Cell>
-                <Table.Cell className="text-gray-500">{new Date(author.created_at).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</Table.Cell>
-              </Table.Row>
+              <tr key={author.id} className="hover:bg-gray-50/50 transition-colors">
+                <td className="px-6 py-4 text-gray-400 font-medium">#{author.id}</td>
+                <td className="px-6 py-4 font-bold text-gray-900">{author.name}</td>
+                <td className="px-6 py-4 text-right text-gray-500 text-sm">{new Date(author.created_at).toLocaleDateString()}</td>
+              </tr>
             ))}
-            {authors.length === 0 && (
-              <Table.Row><Table.Cell colSpan={3} className="text-center py-20 text-gray-400">No authors registered in the database.</Table.Cell></Table.Row>
-            )}
-          </Table.Body>
-        </Table>
+          </tbody>
+        </table>
       </div>
 
-      <Modal show={openModal} onClose={() => setOpenModal(false)} size="md" className="backdrop-blur-sm">
-        <Modal.Header className="border-b-0 pb-0">
-          <span className="text-2xl font-black text-gray-900 tracking-tight">New Author</span>
-        </Modal.Header>
-        <Modal.Body>
-          <form onSubmit={handleSubmit} className="space-y-6">
-            <div>
-              <Label htmlFor="name" value="Author's Full Name" className="font-bold text-xs uppercase text-gray-500 tracking-widest mb-1 block" />
-              <TextInput
-                id="name"
-                placeholder="e.g. Stephen King"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                required
-                className="mt-1"
-              />
-            </div>
-            <div className="flex justify-end gap-3">
-              <Button color="gray" onClick={() => setOpenModal(false)} className="rounded-xl border-none">Cancel</Button>
-              <Button type="submit" isProcessing={loading} className="bg-primary-500 hover:bg-primary-600 enabled:hover:bg-primary-600 rounded-xl">
-                Add to Database
-              </Button>
+      <Modal show={openModal} onClose={() => setOpenModal(false)}>
+        <Modal.Header>New Author</Modal.Header>
+        <Modal.Body className="p-6">
+          <form onSubmit={handleSubmit} className="space-y-4">
+            <div><Label value="Author Name" /><TextInput value={name} onChange={(e) => setName(e.target.value)} required /></div>
+            <div className="flex justify-end gap-2">
+              <Button color="gray" onClick={() => setOpenModal(false)}>Cancel</Button>
+              <Button type="submit" isProcessing={loading} className="bg-[#007979]">Save</Button>
             </div>
           </form>
         </Modal.Body>
