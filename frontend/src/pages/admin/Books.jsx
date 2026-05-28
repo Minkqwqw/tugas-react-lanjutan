@@ -97,13 +97,13 @@ export default function AdminBooks() {
   };
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+    <div className="space-y-10 px-2 sm:px-4 py-4">
+      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
         <div>
           <h2 className="text-3xl font-black text-gray-900 tracking-tight">Inventory Manager</h2>
           <p className="text-gray-500">Manage your book catalog, stock, and pricing.</p>
         </div>
-        <Button onClick={() => { resetForm(); setOpenModal(true); }} className="bg-primary-500 hover:bg-primary-600 enabled:hover:bg-primary-600 rounded-xl shadow-lg shadow-primary-200">
+        <Button onClick={() => { resetForm(); setOpenModal(true); }} className="bg-primary-500 hover:bg-primary-600 enabled:hover:bg-primary-600 rounded-xl shadow-lg shadow-primary-200 w-full md:w-auto">
           <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 4v16m8-8H4" /></svg>
           Add New Product
         </Button>
@@ -164,25 +164,25 @@ export default function AdminBooks() {
         <Modal.Header className="border-b-0 pb-0">
           <span className="text-2xl font-black text-gray-900 tracking-tight">{editingBook ? 'Refine Book Details' : 'Register New Product'}</span>
         </Modal.Header>
-        <Modal.Body>
+        <Modal.Body className="px-6 pb-8">
           <form onSubmit={handleSubmit} className="flex flex-col gap-6">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className="space-y-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              <div className="space-y-5">
                 <div>
-                  <Label htmlFor="title" value="Book Title" className="font-bold text-xs uppercase text-gray-500 tracking-widest" />
-                  <TextInput id="title" value={formData.title} onChange={(e) => setFormData({...formData, title: e.target.value})} required className="mt-1" />
+                  <Label htmlFor="title" value="Book Title" className="font-bold text-xs uppercase text-gray-400 tracking-widest mb-1 block" />
+                  <TextInput id="title" value={formData.title} onChange={(e) => setFormData({...formData, title: e.target.value})} required placeholder="Enter book title" />
                 </div>
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <Label htmlFor="author" value="Author" className="font-bold text-xs uppercase text-gray-500 tracking-widest" />
-                    <Select id="author" value={formData.author_id} onChange={(e) => setFormData({...formData, author_id: e.target.value})} required className="mt-1">
+                    <Label htmlFor="author" value="Author" className="font-bold text-xs uppercase text-gray-400 tracking-widest mb-1 block" />
+                    <Select id="author" value={formData.author_id} onChange={(e) => setFormData({...formData, author_id: e.target.value})} required>
                       <option value="">Select</option>
                       {authors.map(a => <option key={a.id} value={a.id}>{a.name}</option>)}
                     </Select>
                   </div>
                   <div>
-                    <Label htmlFor="genre" value="Genre" className="font-bold text-xs uppercase text-gray-500 tracking-widest" />
-                    <Select id="genre" value={formData.genre_id} onChange={(e) => setFormData({...formData, genre_id: e.target.value})} required className="mt-1">
+                    <Label htmlFor="genre" value="Genre" className="font-bold text-xs uppercase text-gray-400 tracking-widest mb-1 block" />
+                    <Select id="genre" value={formData.genre_id} onChange={(e) => setFormData({...formData, genre_id: e.target.value})} required>
                       <option value="">Select</option>
                       {genres.map(g => <option key={g.id} value={g.id}>{g.name}</option>)}
                     </Select>
@@ -190,32 +190,32 @@ export default function AdminBooks() {
                 </div>
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <Label htmlFor="price" value="Sale Price" className="font-bold text-xs uppercase text-gray-500 tracking-widest" />
-                    <TextInput id="price" type="number" step="0.01" value={formData.price} onChange={(e) => setFormData({...formData, price: e.target.value})} required className="mt-1" />
+                    <Label htmlFor="price" value="Sale Price" className="font-bold text-xs uppercase text-gray-400 tracking-widest mb-1 block" />
+                    <TextInput id="price" type="number" step="0.01" value={formData.price} onChange={(e) => setFormData({...formData, price: e.target.value})} required placeholder="0.00" />
                   </div>
                   <div>
-                    <Label htmlFor="stock" value="Units in Stock" className="font-bold text-xs uppercase text-gray-500 tracking-widest" />
-                    <TextInput id="stock" type="number" value={formData.stock} onChange={(e) => setFormData({...formData, stock: e.target.value})} required className="mt-1" />
+                    <Label htmlFor="stock" value="Stock" className="font-bold text-xs uppercase text-gray-400 tracking-widest mb-1 block" />
+                    <TextInput id="stock" type="number" value={formData.stock} onChange={(e) => setFormData({...formData, stock: e.target.value})} required placeholder="0" />
                   </div>
                 </div>
               </div>
               
-              <div className="space-y-4">
+              <div className="space-y-5">
                 <div>
-                  <Label htmlFor="image" value="Cover Image URL" className="font-bold text-xs uppercase text-gray-500 tracking-widest" />
-                  <TextInput id="image" placeholder="https://..." value={formData.image} onChange={(e) => setFormData({...formData, image: e.target.value})} className="mt-1" />
+                  <Label htmlFor="image" value="Cover Image URL" className="font-bold text-xs uppercase text-gray-400 tracking-widest mb-1 block" />
+                  <TextInput id="image" placeholder="https://example.com/cover.jpg" value={formData.image} onChange={(e) => setFormData({...formData, image: e.target.value})} />
                 </div>
                 <div>
-                  <Label htmlFor="description" value="Book Description" className="font-bold text-xs uppercase text-gray-500 tracking-widest" />
-                  <Textarea id="description" value={formData.description} onChange={(e) => setFormData({...formData, description: e.target.value})} rows={5} className="mt-1" />
+                  <Label htmlFor="description" value="Book Description" className="font-bold text-xs uppercase text-gray-400 tracking-widest mb-1 block" />
+                  <Textarea id="description" value={formData.description} onChange={(e) => setFormData({...formData, description: e.target.value})} rows={5} placeholder="Write a brief synopsis..." />
                 </div>
               </div>
             </div>
             
             <div className="flex justify-end gap-3 pt-6 border-t border-gray-100">
-              <Button color="gray" onClick={() => setOpenModal(false)} className="rounded-xl border-none">Cancel</Button>
-              <Button type="submit" isProcessing={loading} className="bg-primary-500 hover:bg-primary-600 enabled:hover:bg-primary-600 rounded-xl px-4">
-                {editingBook ? 'Save Changes' : 'Publish Product'}
+              <Button color="gray" onClick={() => setOpenModal(false)} className="rounded-xl border-none font-bold">Discard</Button>
+              <Button type="submit" isProcessing={loading} className="bg-primary-500 hover:bg-primary-600 enabled:hover:bg-primary-600 rounded-xl px-6 font-bold shadow-lg shadow-primary-100">
+                {editingBook ? 'Update Product' : 'Register Product'}
               </Button>
             </div>
           </form>

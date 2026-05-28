@@ -77,12 +77,12 @@ function App() {
             <Navbar.Toggle />
           </div>
           
-          <Navbar.Collapse>
-            <Navbar.Link as={Link} to="/" className="text-base font-medium">Home</Navbar.Link>
-            <Navbar.Link href="#" className="text-base font-medium">Categories</Navbar.Link>
-            <Navbar.Link href="#" className="text-base font-medium">New Arrivals</Navbar.Link>
+          <Navbar.Collapse className="[&>ul]:md:gap-10 [&>ul]:gap-2">
+            <Navbar.Link as={Link} to="/" className="text-base font-medium transition-all hover:text-primary-500">Home</Navbar.Link>
+            <Navbar.Link href="#" className="text-base font-medium transition-all hover:text-primary-500">Categories</Navbar.Link>
+            <Navbar.Link href="#" className="text-base font-medium transition-all hover:text-primary-500">New Arrivals</Navbar.Link>
             {isAdmin && (
-              <Navbar.Link as={Link} to="/admin/books" className="text-primary-500 font-bold border-b-2 border-primary-500 md:border-none">Dashboard</Navbar.Link>
+              <Navbar.Link as={Link} to="/admin/books" className="text-primary-500 font-extrabold border-b-2 border-primary-500 md:border-none hover:bg-primary-50 md:hover:bg-transparent">Dashboard</Navbar.Link>
             )}
           </Navbar.Collapse>
         </Navbar>
