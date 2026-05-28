@@ -167,7 +167,7 @@ export default function AdminBooks() {
                     </span>
                   </td>
                   <td className="px-6 py-4 font-bold text-gray-900">
-                    Rp {Number(book.price).toLocaleString("id-ID")}
+                    Rp {(Number(book.price) * 1000).toLocaleString("id-ID")}
                   </td>
                   <td className="px-6 py-4">
                     <span

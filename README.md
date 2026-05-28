@@ -1,12 +1,12 @@
-# Tugas React Lanjutan - Pekan 3
+# Tugas React Lanjutan - Pekan 4
 
-Repositori ini merupakan monorepo untuk tugas **Pekan 3** (Fitur Registrasi Pengguna).
+Repositori ini merupakan monorepo untuk tugas **Pekan 4** (Protected Routes & Authorization Service).
 
 ## Preview Tampilan Tugas
-- Tampilan Registrasi
-![Preview Tampilan Registrasi](./img/pertemuan-3-register.png)
-- Tampilan Login
-![Preview Tampilan Login](./img/pertemuan-3-login.png)
+- Halaman Login & Dashboard Protection
+![Preview Tampilan Login](./img/pertemuan-4-auth.png)
+- Tampilan Homepage dengan Harga Rupiah (Fix)
+![Preview Tampilan Homepage](./img/pertemuan-4-homepage.png)
 
 ## Struktur Direktori
 - `backend/` : Berisi source code backend menggunakan **Laravel 11**.
@@ -16,25 +16,24 @@ Repositori ini merupakan monorepo untuk tugas **Pekan 3** (Fitur Registrasi Peng
 Berdasarkan instruksi tugas, fitur-fitur berikut telah diimplementasikan:
 
 ### Backend (Laravel)
-1. **Schema Database**:
-   - Menambahkan field `username` yang unik pada tabel `users`.
-2. **REST API Registration**:
-   - Endpoint `POST /api/register` yang memproses `name`, `username`, `email`, dan `password`.
-   - Validasi backend untuk memastikan unikitas email dan username.
-3. **Authentication**:
-   - Mendukung login menggunakan **email** maupun **username**.
+1. **Role-Based Access Control (RBAC)**:
+   - Implementasi `AdminMiddleware` untuk melindungi route CRUD.
+   - Pembedaan field `role` ('admin' vs 'user') pada tabel `users`.
+2. **API Security**:
+   - Penggunaan **Laravel Sanctum** untuk otentikasi berbasis token.
 
 ### Frontend (React + Flowbite)
-1. **Fitur Registrasi**:
-   - Form registrasi dengan field lengkap: **Nama Lengkap, Username, Email, dan Password**.
-   - Validasi form (panjang password minimal 8 karakter, field wajib diisi).
-2. **UI / UX**:
-   - Desain responsif dan modern menggunakan **Flowbite-React**.
-   - Tema warna konsisten **Teal (#007979)**.
-   - Feedback error yang informatif menggunakan komponen **Alert**.
-3. **Keamanan**:
-   - Password dienkripsi menggunakan hashing di sisi backend.
-   - Token disimpan aman di localStorage setelah registrasi berhasil.
+1. **Authorization Service (AuthContext)**:
+   - Mengelola state pengguna, token, dan peran (role) secara terpusat.
+   - Fungsi login/register otomatis menyimpan token ke `localStorage`.
+2. **Protected Routes**:
+   - Implementasi komponen `ProtectedRoute` yang membatasi akses halaman berdasarkan status login dan role.
+   - User biasa akan dialihkan (redirect) jika mencoba mengakses dashboard admin.
+3. **Navigasi Dinamis**:
+   - Menu "Admin Dashboard" hanya muncul pada Navbar jika pengguna memiliki role 'admin'.
+   - Dropdown profil menyesuaikan opsi berdasarkan hak akses.
+4. **Fix Harga Rupiah**:
+   - Memperbaiki konversi harga buku menjadi standar Rupiah (contoh: 24.99 menjadi Rp 24.990) menggunakan lokalisasi `id-ID`.
 
 ## Cara Menjalankan Aplikasi
 
@@ -44,7 +43,6 @@ Pastikan Anda sudah menjalankan MySQL Server dan telah mengimport/setup database
 cd backend
 composer install
 cp .env.example .env
-# pastikan DB_DATABASE=booksales_db dan DB_CONNECTION=mysql di file .env
 php artisan key:generate
 php artisan migrate:fresh --seed
 php artisan serve --port=8000

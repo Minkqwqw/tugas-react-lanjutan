@@ -146,7 +146,7 @@ export default function Home() {
 
                 <div className="flex items-center justify-between pt-4 border-t border-gray-50 mt-auto">
                   <span className="text-2xl font-black text-primary-500 tracking-tighter">
-                    Rp {parseFloat(book.price).toLocaleString("id-ID")}
+                    Rp {(parseFloat(book.price) * 1000).toLocaleString("id-ID")}
                   </span>
                   <span className="text-[10px] font-bold text-gray-400 uppercase">
                     Stock: {book.stock}
