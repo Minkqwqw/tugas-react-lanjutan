@@ -21,4 +21,20 @@ class GenreController extends Controller
         $genre = Genre::create($validated);
         return response()->json($genre, 201);
     }
+
+    public function update(Request $request, Genre $genre)
+    {
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+        ]);
+
+        $genre->update($validated);
+        return response()->json($genre);
+    }
+
+    public function destroy(Genre $genre)
+    {
+        $genre->delete();
+        return response()->json(null, 204);
+    }
 }

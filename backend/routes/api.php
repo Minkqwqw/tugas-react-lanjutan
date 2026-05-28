@@ -23,7 +23,12 @@ Route::middleware('auth:sanctum')->group(function () {
     // Admin-only routes
     Route::middleware('admin')->group(function () {
         Route::post('/genres', [GenreController::class, 'store']);
+        Route::put('/genres/{genre}', [GenreController::class, 'update']);
+        Route::delete('/genres/{genre}', [GenreController::class, 'destroy']);
+
         Route::post('/authors', [AuthorController::class, 'store']);
+        Route::put('/authors/{author}', [AuthorController::class, 'update']);
+        Route::delete('/authors/{author}', [AuthorController::class, 'destroy']);
         
         Route::post('/books', [BookController::class, 'store']);
         Route::put('/books/{book}', [BookController::class, 'update']);

@@ -1,38 +1,36 @@
-# Tugas React Lanjutan - Pekan 1
+# Tugas React Lanjutan - Pekan 2
 
-Repositori ini merupakan monorepo untuk tugas **Pekan 1** (React Flowbite + Laravel dengan Database yang sudah ada).
-
-## Preview Tampilan
-![Preview Tampilan](./img/pertemuan-1.png)
+Repositori ini merupakan monorepo untuk tugas **Pekan 2** (Melengkapi CRUD Genre & Author).
 
 ## Struktur Direktori
 - `backend/` : Berisi source code backend menggunakan **Laravel 11**.
 - `frontend/` : Berisi source code frontend menggunakan **React.js + Vite** dan **Tailwind CSS + Flowbite**.
 
+## Preview Tampilan tugas
+- Tampilan Author
+![Preview Tampilan Author](./img/pertemuan-2-author.png)
+- Tampilan Genre
+![Preview Tampilan Genre](./img/pertemuan-2-genres.png)
+
 ## Fitur yang Diimplementasikan
 Berdasarkan instruksi tugas, fitur-fitur berikut telah diimplementasikan:
 
 ### Backend (Laravel)
-1. **Model & Controller**: 
-   - `GenreController` & `AuthorController` telah dibuat.
-   - Menggunakan tabel database `genres` dan `authors` yang telah ada (`booksales_db`).
-2. **REST API Endpoints**:
-   - `GET /api/genres` : Mengambil daftar data genre.
-   - `POST /api/genres` : Menyimpan data genre baru dengan validasi `name` (required, string, max:255).
-   - `GET /api/authors` : Mengambil daftar data author.
-   - `POST /api/authors` : Menyimpan data author baru dengan validasi `name`.
-3. **CORS**: Dikonfigurasi agar mengizinkan request dari origin frontend `http://localhost:5173`.
+1. **Peningkatan Controller**: 
+   - `GenreController` & `AuthorController` telah dilengkapi dengan method `update` dan `destroy`.
+2. **REST API Endpoints Baru**:
+   - `PUT /api/genres/{id}` : Memperbarui data genre.
+   - `DELETE /api/genres/{id}` : Menghapus data genre.
+   - `PUT /api/authors/{id}` : Memperbarui data author.
+   - `DELETE /api/authors/{id}` : Menghapus data author.
+3. **Keamanan**: Endpoint update dan delete dilindungi oleh middleware `auth:sanctum` dan `admin`.
 
 ### Frontend (React + Flowbite)
-1. **Halaman Admin Genre (`/genres`)**:
-   - Menampilkan data *Genre* menggunakan **Flowbite Table**.
-   - Menyediakan form input di dalam **Flowbite Modal** untuk *Create Genre* baru.
-   - Mengambil data melalui API via `axios`.
-2. **Halaman Admin Author (`/authors`)**:
-   - Menampilkan data *Author* menggunakan **Flowbite Table**.
-   - Menyediakan form input di dalam **Flowbite Modal** untuk *Create Author* baru.
-   - Mengambil data melalui API via `axios`.
-3. **UI / UX**: Menggunakan library komponen *Flowbite-React* dan *Tailwind CSS* untuk desain antarmuka yang modern, responsif, dan rapi.
+1. **Fitur Update & Delete**:
+   - Menambahkan tombol **Edit** (ikon pensil) dan **Delete** (ikon sampah) pada tabel Genre dan Author.
+   - Implementasi logika sinkronisasi state setelah data diperbarui atau dihapus.
+2. **Modal Dinamis**: Menggunakan kembali Flowbite Modal untuk fungsi *Create* dan *Update* (mode deteksi otomatis).
+3. **UI / UX**: Mempertahankan color palette **Teal (#007979)** dan desain responsif yang telah dibangun sebelumnya.
 
 ## Cara Menjalankan Aplikasi
 
