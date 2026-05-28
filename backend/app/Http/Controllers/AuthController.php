@@ -13,13 +13,15 @@ class AuthController extends Controller
     public function register(Request $request)
     {
         $request->validate([
-            'name' => 'required|string|max:255|unique:users',
+            'name' => 'required|string|max:255',
+            'username' => 'required|string|max:255|unique:users',
             'email' => 'required|string|email|max:255|unique:users',
             'password' => 'required|string|min:8',
         ]);
 
         $user = User::create([
             'name' => $request->name,
+            'username' => $request->username,
             'email' => $request->email,
             'password' => Hash::make($request->password),
             'role' => 'user',
@@ -37,13 +39,12 @@ class AuthController extends Controller
     public function login(Request $request)
     {
         $request->validate([
-            'email' => 'required', // This will accept either email or username (name)
+            'email' => 'required', // accepts email or username
             'password' => 'required',
         ]);
 
-        // Attempt to find user by email or name (username)
         $user = User::where('email', $request->email)
-                    ->orWhere('name', $request->email)
+                    ->orWhere('username', $request->email)
                     ->first();
 
         if (! $user || ! Hash::check($request->password, $user->password)) {
